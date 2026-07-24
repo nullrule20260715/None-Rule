@@ -38,10 +38,10 @@ def main():
 
     fact3 = validator.add_fact(
         statement="被告曾口头承诺赔偿 100 万元",
-        status=FactStatus.NONE,
+        status=FactStatus.NULL,
         source="原告单方陈述，无录音、无书面记录",
         verified_by="初步审查",
-        notes="⚠️ 缺乏客观证据支持，标记为 NONE 状态"
+        notes="⚠️ 缺乏客观证据支持，标记为 NULL 状态"
     )
 
     print("📌 已记录事实清单：")
@@ -54,7 +54,7 @@ def main():
     for f in [fact1, fact2, fact3]:
         can_use = validator.can_use_for_decision(f)
         status_symbol = "✅" if can_use else "❌"
-        print(f"{status_symbol} [{f.status.value}] {f.statement[:30]}... -> {'可用' if can_use else '拒绝（NONE 状态）'}")
+        print(f"{status_symbol} [{f.status.value}] {f.statement[:30]}... -> {'可用' if can_use else '拒绝（NULL 状态）'}")
 
     print("\n⚖️ 模拟决策校验：")
     valid_decision = validator.validate_decision(
@@ -71,15 +71,15 @@ def main():
     print(f"\n决策 2: {invalid_decision['decision']}")
     print(f"结果: {invalid_decision['validation_result']}")
     if invalid_decision['none_facts_used']:
-        print(f"⚠️ 使用的 NONE 状态事实: {invalid_decision['none_facts_used']}")
+        print(f"⚠️ 使用的 NULL 状态事实: {invalid_decision['none_facts_used']}")
 
     print("\n📊 审计报告：")
     report = validator.full_audit_report()
     print(f"事实总数: {report['total_facts']}")
     print(f"TRUE 状态: {report['true_count']}")
     print(f"FALSE 状态: {report['false_count']}")
-    print(f"NONE 状态: {report['none_count']} ({report['none_ratio']})")
-    print(f"是否可以推进决策: {'✅ 是' if report['can_proceed'] else '❌ 否（存在 NONE 事实）'}")
+    print(f"NULL 状态: {report['none_count']} ({report['none_ratio']})")
+    print(f"是否可以推进决策: {'✅ 是' if report['can_proceed'] else '❌ 否（存在 NULL 事实）'}")
 
     print("\n" + "=" * 60)
     print("本程序基于 None Rule 逻辑运行")
